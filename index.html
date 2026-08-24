@@ -118,6 +118,14 @@
 <div class="field"><label>নাম</label><input id="manual-name"/></div>
 <div class="field"><label>পিতার নাম</label><input id="manual-father"/></div>
 <div class="field"><label>মাতার নাম</label><input id="manual-mother"/></div>
+<div class="field"><label>গ্রাম</label><input id="manual-village"/></div>
+<div class="field"><label>ডাকঘর</label><input id="manual-post"/></div>
+<div class="field"><label>ওয়ার্ড</label><input id="manual-ward"/></div>
+<div class="field"><label>ইউনিয়ন</label><input id="manual-union"/></div>
+<div class="field"><label>উপজেলা</label><input id="manual-upazila"/></div>
+<div class="field"><label>জেলা</label><input id="manual-district"/></div>
+<div class="field"><label>বিভাগ</label><input id="manual-division"/></div>
+<div class="field"><label>মোবাইল</label><input id="manual-mobile"/></div>
 <div class="field"><label>জন্ম তারিখ</label><input id="manual-dob" placeholder="DD/MM/YYYY"/></div>
 <div class="field"><label>সন্তানের বয়স</label><input id="manual-age" readonly=""/></div>
 <div class="field"><label>English নাম</label><input id="manual-en-name" readonly=""/></div>
@@ -1406,6 +1414,8 @@ function _extractEnglishLabelValue(line){
   const l=_stripDecor(line);
   const patterns=[
     /^(?:name|name\s*english|english\s*name|name\s*in\s*english)\s*[:：=ঃ\-–—]\s*(.+)$/i,
+    /^name\s*\(\s*(?:english|ইংরেজি|ইংরেজী)\s*\)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
+    /^নাম\s*\(\s*(?:ইংরেজি|ইংরেজী|english)\s*\)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
     /^নাম\s*[:：]\s*(?:ইংরেজি|ইংরেজী|ইংরেজিতে|ইংরেজিতেঃ)\s*[:：=ঃ\-–—]?\s*(.+)$/iu,
     /^(?:নাম\s*(?:ইংরেজি|ইংরেজী|ইংরেজিতে|ইংরেজিতেঃ)|ইংরেজী|ইংরেজি)\s*[ঃ:：=\-–—]\s*(.+)$/iu
   ];
@@ -1434,6 +1444,27 @@ function _cleanEnglishNameValue(v){
   s=s.replace(/^(?:MD|MST|MOST|MR|MRS)\s*[:.]\s*/i,m=>m.replace(/[:.]/g,' ') );
   s=s.replace(/\s+/g,' ').trim();
   return s;
+}
+function _extractAddressFields(text){
+  const fields={village:'',post:'',ward:'',union:'',upazila:'',district:'',division:'',mobile:''};
+  const patterns={
+    village:/^(?:গ্রাম|village)(?:\s*\(\s*(?:বাংলা|ইংরেজি|english)\s*\))?\s*[:：=ঃ\-–—]\s*(.+)$/iu,
+    post:/^(?:ডাকঘর(?:\s*কোড\s*সহ)?|post\s*office(?:\s*with\s*code)?)(?:\s*\(\s*(?:বাংলা|ইংরেজি|english)\s*\))?\s*[:：=ঃ\-–—]\s*(.+)$/iu,
+    ward:/^(?:ওয়ার্ড|ওয়ার্ড|ward)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
+    union:/^(?:ইউনিয়ন|ইউনিয়ন|union)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
+    upazila:/^(?:উপজেলা|upazila)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
+    district:/^(?:জেলা|district)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
+    division:/^(?:বিভাগ|division)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
+    mobile:/^(?:মোবাইল|mobile|phone)\s*[:：=ঃ\-–—]\s*(.+)$/iu
+  };
+  for(const line of linesOf(text)){
+    const clean=_stripDecor(line);
+    for(const key of Object.keys(fields)){
+      const match=clean.match(patterns[key]);
+      if(match&&!fields[key]) fields[key]=_cleanLine(match[1]);
+    }
+  }
+  return fields;
 }
 function _findRole(lines, role, start=0, end=lines.length){
   const isF=role==='father';
@@ -1643,6 +1674,7 @@ function _labelFreeParentPairs(text){
 function chooseRecord(text){
   const child=_explicitChildFromText(text);
   const lines=linesOf(text);
+  const address=_extractAddressFields(text);
   let dob='';for(const l of lines){const d=_dateFromText(l);if(d){dob=d;break;}}
   // Label-free child pair fallback.
   if(!child.name||!child.enName){
@@ -1662,7 +1694,7 @@ function chooseRecord(text){
   if(!mother&&pairs[1])mother=pairs[1].bn;
   if(!enMother&&pairs[1])enMother=pairs[1].en;
   const gender=_genderFromText(lines.slice(0,Math.min(lines.length,Math.max(10,(lines.findIndex(l=>_dateFromText(l))+8)))).join(' '));
-  return {name:child.name||'',enName:child.enName||'',father:father||'',enFather:enFather||'',mother:mother||'',enMother:enMother||'',dob,enGender:gender||'',score:(child.name?50:0)+(child.enName?20:0)+(father?20:0)+(mother?20:0)+(enFather?10:0)+(enMother?10:0)+(dob?25:0)+(gender?10:0)};
+  return {name:child.name||'',enName:child.enName||'',father:father||'',enFather:enFather||'',mother:mother||'',enMother:enMother||'',dob,enGender:gender||'',...address,score:(child.name?50:0)+(child.enName?20:0)+(father?20:0)+(mother?20:0)+(enFather?10:0)+(enMother?10:0)+(dob?25:0)+(gender?10:0)};
 }
 function extractEnglishRecord(lines){
   const r=chooseRecord(lines.join('\n'));
@@ -1790,6 +1822,14 @@ function setOutput(r){
   document.getElementById('manual-name').value = name;
   document.getElementById('manual-father').value = father;
   document.getElementById('manual-mother').value = mother;
+  document.getElementById('manual-village').value = r.village || '';
+  document.getElementById('manual-post').value = r.post || '';
+  document.getElementById('manual-ward').value = r.ward || '';
+  document.getElementById('manual-union').value = r.union || '';
+  document.getElementById('manual-upazila').value = r.upazila || '';
+  document.getElementById('manual-district').value = r.district || '';
+  document.getElementById('manual-division').value = r.division || '';
+  document.getElementById('manual-mobile').value = r.mobile || '';
   document.getElementById('manual-dob').value = dob;
   document.getElementById('manual-age').value = calculateAge(dob);
   document.getElementById('manual-en-name').value = enName;

@@ -128,15 +128,16 @@
 <div class="field"><label>মোবাইল</label><input id="manual-mobile"/></div>
 <div class="field"><label>জন্ম তারিখ</label><input id="manual-dob" placeholder="DD/MM/YYYY"/></div>
 <div class="field"><label>সন্তানের বয়স</label><input id="manual-age" readonly=""/></div>
-<div class="field"><label>English নাম</label><input id="manual-en-name" readonly=""/></div>
-<div class="field"><label>English পিতার নাম</label><input id="manual-en-father" readonly=""/></div>
-<div class="field"><label>English মাতার নাম</label><input id="manual-en-mother" readonly=""/></div>
-<div class="field"><label>English Gender</label><input id="manual-gender" readonly=""/></div>
+<div class="field"><label>English নাম</label><input id="manual-en-name"/></div>
+<div class="field"><label>English পিতার নাম</label><input id="manual-en-father"/></div>
+<div class="field"><label>English মাতার নাম</label><input id="manual-en-mother"/></div>
+<div class="field"><label>English Gender</label><input id="manual-gender"/></div>
 <div class="field"><label>পিতার বয়স</label><input id="manual-father-age" readonly=""/></div>
 <div class="field"><label>মাতার বয়স</label><input id="manual-mother-age" readonly=""/></div>
 </div>
 <div class="actions">
 <button class="generate" onclick="parseAndGenerate()">⬇ তথ্য Extract করুন</button>
+<button class="generate" onclick="generateManually()" type="button">✍ ম্যানুয়ালি Generate করুন</button>
 <button class="print-bn" onclick="printBengaliOnly()" type="button">🖨 প্রত্যয়ন PDF</button>
 <button class="print-en" onclick="printEnglishOnly()" type="button">🖨 টিকা কার্ড PDF</button>
 <button class="clear" onclick="clearData()">🗑 Clear</button>
@@ -1825,6 +1826,39 @@ function parseAndGenerate(){
     `Detected: ${found.join(' + ') || 'কিছু পাওয়া যায়নি'} | ` +
     `Confidence score: ${r.score || 0} | ` +
     `এখন বাংলা PDF অথবা English PDF চাপুন।`;
+}
+
+function generateManually(){
+  const value = id => document.getElementById(id).value.trim();
+  const record = {
+    name:value('manual-name'),
+    father:value('manual-father'),
+    mother:value('manual-mother'),
+    village:value('manual-village'),
+    post:value('manual-post'),
+    ward:value('manual-ward'),
+    union:value('manual-union'),
+    upazila:value('manual-upazila'),
+    district:value('manual-district'),
+    division:value('manual-division'),
+    mobile:value('manual-mobile'),
+    dob:value('manual-dob'),
+    enName:value('manual-en-name'),
+    enFather:value('manual-en-father'),
+    enMother:value('manual-en-mother'),
+    enGender:value('manual-gender')
+  };
+
+  if(!record.name && !record.father && !record.mother && !record.dob &&
+     !record.enName && !record.enFather && !record.enMother){
+    document.getElementById('status').textContent =
+      'ম্যানুয়ালি Generate করতে অন্তত একটি তথ্য পূরণ করুন।';
+    return;
+  }
+
+  setOutput(record);
+  document.getElementById('status').textContent =
+    'ম্যানুয়াল তথ্য দিয়ে Preview তৈরি হয়েছে। এখন বাংলা PDF অথবা English PDF চাপুন।';
 }
 
 function setOutput(r){

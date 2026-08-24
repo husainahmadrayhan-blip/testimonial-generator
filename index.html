@@ -491,7 +491,7 @@ function extractPlainRecord(lines){
 }
 function roleStartIndex(lines){
   for(let i=0;i<lines.length;i++){
-    if(/(?:পিতার|পিতা|বাবার|বাবা|father|মাতার|মাতা|মায়ের|mother)/iu.test(lines[i])) return i;
+    if(/(?:পিতার|পিতা|বাবার|বাবা|father|মাতার|মাতা|মায়ের|mother)/iu.test(lines[i]) && !/বাবা\s*[-–—]\s*মা(?:য়ের|য়ের)/iu.test(lines[i])) return i;
   }
   return lines.length;
 }
@@ -556,8 +556,8 @@ function extractRoleAwareRecord(lines){
       if(value){if(role==='father'&&!father)father=value;if(role==='mother'&&!mother)mother=value;}
     }
     // Direct labels, including "পিতার নাম: ..." and "Mother's Name: ...".
-    if(!father && /(?:পিতার\s*নাম|পিতা\s*নাম|বাবার\s*নাম|father'?s?\s*name|^father\b)/iu.test(line)) father=valueOnOrAfter(lines,i);
-    if(!mother && /(?:মাতার\s*নাম|মাতা\s*নাম|মায়ের\s*নাম|mother'?s?\s*name|^mother\b)/iu.test(line)) mother=valueOnOrAfter(lines,i);
+    if(!father && /^(?:[★*•▪️🗣️💠]\s*)?(?:পিতার\s*নাম|পিতা\s*নাম|বাবার\s*নাম|বাবা(?!\s*[-–—])|father(?:'?s)?\s*name)(?:\s*\((?:বাংলা(?:য়|য়)?|english|en|bn)\))?\s*[ঃ:：=\-–—]/iu.test(line)) father=valueOnOrAfter(lines,i);
+    if(!mother && /^(?:[★*•▪️🗣️💠]\s*)?(?:মাতার\s*নাম|মাতা\s*নাম|মায়ের\s*নাম|mother(?:'?s)?\s*name|mother)(?:\s*\((?:বাংলা(?:য়|য়)?|english|en|bn)\))?\s*[ঃ:：=\-–—]/iu.test(line)) mother=valueOnOrAfter(lines,i);
   }
   return name ? {name,father,mother,dob,score:(father||mother?150:50)+(father?25:0)+(mother?25:0)+(dob?25:0)} : null;
 }
@@ -963,18 +963,18 @@ function extractParentPairInRange(lines, type, start, end){
   const endSafe=Math.min(end,lines.length);
 
   const directPatterns=isFather ? [
-    /^(?:[★*•▪️🗣️💠]\s*)?(?:পিতার\s*নাম|পিতা\s*নাম|বাবার\s*নাম|পিতা|বাবা)\s*[ঃ:：=\-–—]\s*(.+)$/iu,
-    /^(?:[★*•▪️🗣️💠]\s*)?father(?:'?s)?\s*name\s*[ঃ:：=\-–—]\s*(.+)$/iu,
+    /^(?:[★*•▪️🗣️💠]\s*)?(?:পিতার\s*নাম|পিতা\s*নাম|বাবার\s*নাম|পিতা|বাবা(?!\s*[-–—]))(?:\s*\((?:বাংলা(?:য়|য়)?|bn)\))?\s*[ঃ:：=\-–—]\s*(.+)$/iu,
+    /^(?:[★*•▪️🗣️💠]\s*)?father(?:'?s)?\s*name(?:\s*\((?:english|en)\))?\s*[ঃ:：=\-–—]\s*(.+)$/iu,
     /^(?:[★*•▪️🗣️💠]\s*)?father\s*[ঃ:：=\-–—]\s*(.+)$/iu
   ] : [
-    /^(?:[★*•▪️🗣️💠]\s*)?(?:মাতার\s*নাম|মাতা\s*নাম|মায়ের\s*নাম|মা\s*নাম|মাতা|মা)\s*[ঃ:：=\-–—]\s*(.+)$/iu,
-    /^(?:[★*•▪️🗣️💠]\s*)?mother(?:'?s)?\s*name\s*[ঃ:：=\-–—]\s*(.+)$/iu,
+    /^(?:[★*•▪️🗣️💠]\s*)?(?:মাতার\s*নাম|মাতা\s*নাম|মায়ের\s*নাম|মা\s*নাম|মাতা|মা)(?:\s*\((?:বাংলা(?:য়|য়)?|bn)\))?\s*[ঃ:：=\-–—]\s*(.+)$/iu,
+    /^(?:[★*•▪️🗣️💠]\s*)?mother(?:'?s)?\s*name(?:\s*\((?:english|en)\))?\s*[ঃ:：=\-–—]\s*(.+)$/iu,
     /^(?:[★*•▪️🗣️💠]\s*)?mother\s*[ঃ:：=\-–—]\s*(.+)$/iu
   ];
 
   const englishLabel=isFather
-    ? /^(?:father(?:'?s)?\s*name|father|fathers?\s*name)\s*[ঃ:：=\-–—]\s*(.+)$/iu
-    : /^(?:mother(?:'?s)?\s*name|mother|mothers?\s*name)\s*[ঃ:：=\-–—]\s*(.+)$/iu;
+    ? /^(?:father(?:'?s)?\s*name|father|fathers?\s*name)(?:\s*\((?:english|en)\))?\s*[ঃ:：=\-–—]\s*(.+)$/iu
+    : /^(?:mother(?:'?s)?\s*name|mother|mothers?\s*name)(?:\s*\((?:english|en)\))?\s*[ঃ:：=\-–—]\s*(.+)$/iu;
 
   let banglaValue='';
   let banglaIndex=-1;
@@ -1757,6 +1757,23 @@ function parseJsonRegistration(raw){
   };
 }
 
+function extractExplicitParentFields(text){
+  const source=String(text||'');
+  const value=(pattern,clean)=>{
+    const match=source.match(pattern);
+    if(!match) return '';
+    const result=String(match[1]||'').replace(/[“”"'`]+$/g,'').trim();
+    return clean ? clean(result) : result;
+  };
+
+  return {
+    father:value(/(?:পিতার\s*নাম|পিতা\s*নাম|বাবার\s*নাম)\s*(?:\((?:বাংলা(?:য়|য়)?|bn)\))?\s*[ঃ:：=]\s*([^\r\n]+)/iu, cleanBanglaName),
+    mother:value(/(?:মাতার\s*নাম|মাতা\s*নাম|মায়ের\s*নাম|মায়ের\s*নাম)\s*(?:\((?:বাংলা(?:য়|য়)?|bn)\))?\s*[ঃ:：=]\s*([^\r\n]+)/iu, cleanBanglaName),
+    enFather:value(/father(?:'?s)?\s*name\s*(?:\((?:english|en)\))?\s*[ঃ:：=]\s*([^\r\n]+)/iu),
+    enMother:value(/mother(?:'?s)?\s*name\s*(?:\((?:english|en)\))?\s*[ঃ:：=]\s*([^\r\n]+)/iu)
+  };
+}
+
 function parseAndGenerate(){
   const rawBn = document.getElementById('raw-data-bn').value;
   const enBox = document.getElementById('raw-data-en');
@@ -1791,6 +1808,7 @@ function parseAndGenerate(){
   // Bengali block is preferred for Bengali fields.
   const baseText = rawBn.trim() || rawEn;
   const bnRecord = chooseRecord(baseText);
+  const explicitParents = extractExplicitParentFields(rawBn + '\n' + rawEn);
 
   // English block can provide English names and gender.
   const englishSource = rawEn.trim() || rawBn;
@@ -1806,6 +1824,10 @@ function parseAndGenerate(){
   const r = {
     ...bnRecord,
     ...englishRecord,
+    father: explicitParents.father || bnRecord.father || '',
+    mother: explicitParents.mother || bnRecord.mother || '',
+    enFather: explicitParents.enFather || englishRecord.enFather || '',
+    enMother: explicitParents.enMother || englishRecord.enMother || '',
     enGender: gender || englishRecord.enGender || '',
     fatherAge,
     motherAge

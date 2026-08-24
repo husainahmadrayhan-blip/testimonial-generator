@@ -1450,7 +1450,7 @@ function _extractAddressFields(text){
   const patterns={
     village:/^(?:গ্রাম|village)(?:\s*\(\s*(?:বাংলা|ইংরেজি|english)\s*\))?\s*[:：=ঃ\-–—]\s*(.+)$/iu,
     post:/^(?:ডাকঘর(?:\s*কোড\s*সহ)?|post\s*office(?:\s*with\s*code)?)(?:\s*\(\s*(?:বাংলা|ইংরেজি|english)\s*\))?\s*[:：=ঃ\-–—]\s*(.+)$/iu,
-    ward:/^(?:ওয়ার্ড|ওয়ার্ড|ward)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
+    ward:/^(?:ওয়ার্ড|ওয়ার্ড|ward)(?:\s*নং)?\s*[:：=ঃ\-–—]\s*(.+)$/iu,
     union:/^(?:ইউনিয়ন|ইউনিয়ন|union)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
     upazila:/^(?:উপজেলা|upazila)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
     district:/^(?:জেলা|district)\s*[:：=ঃ\-–—]\s*(.+)$/iu,
@@ -1465,6 +1465,25 @@ function _extractAddressFields(text){
     }
   }
   return fields;
+}
+function _extractGenericParentPair(text, role){
+  const lines=linesOf(text);
+  const startRe=role==='father'?/পিতার\s*তথ্য/iu:/মাতার\s*তথ্য/iu;
+  const endRe=role==='father'?/মাতার\s*তথ্য/iu:/পিতার\s*তথ্য/iu;
+  const start=lines.findIndex(line=>startRe.test(line));
+  if(start<0)return {bn:'',en:''};
+  let bn='',en='';
+  for(let i=start+1;i<lines.length;i++){
+    const line=_stripDecor(lines[i]);
+    if(endRe.test(line))break;
+    const bnMatch=line.match(/^নাম\s*(?:\(\s*বাংলা\s*\))?\s*[:：=ঃ\-–—]\s*(.+)$/iu);
+    const enMatch=line.match(/^(?:name|নাম\s*\(\s*(?:ইংরেজি|ইংরেজী)\s*\))\s*[:：=ঃ\-–—]\s*(.+)$/iu);
+    if(bnMatch&&/[ - ]/.test(bnMatch[1]))bn=cleanBanglaName(bnMatch[1]);
+    if(enMatch&&_looksEnglishValue(enMatch[1]))en=_cleanEnglishNameValue(enMatch[1]);
+    if(bnMatch&&/[\u0980-\u09FF]/.test(bnMatch[1]))bn=cleanBanglaName(bnMatch[1]);
+    if(bn&&en)break;
+  }
+  return {bn,en};
 }
 function _findRole(lines, role, start=0, end=lines.length){
   const isF=role==='father';
@@ -1686,7 +1705,8 @@ function chooseRecord(text){
     }
   }
   const f0=_explicitParentFromText(text,'father'),m0=_explicitParentFromText(text,'mother');
-  let father=f0.bn,mother=m0.bn,enFather=f0.en,enMother=m0.en;
+  const fg=_extractGenericParentPair(text,'father'),mg=_extractGenericParentPair(text,'mother');
+  let father=f0.bn||fg.bn,mother=m0.bn||mg.bn,enFather=f0.en||fg.en,enMother=m0.en||mg.en;
   // Label-free parent pair fallback only when explicit fields are missing.
   const pairs=_labelFreeParentPairs(text);
   if(!father&&pairs[0])father=pairs[0].bn;

@@ -2,389 +2,296 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Testimonial &amp; 5-in-1 PDF Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Testimonial &amp; 5-in-1 Generator</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans Bengali","Siyam Rupali","SolaimanLipi",Arial,sans-serif;background:radial-gradient(circle at top left,#e7e5ff 0,transparent 32%),#f4f7fb;color:#182033;padding-bottom:48px}
-.top{height:42px;overflow:hidden;background:linear-gradient(100deg,#3512a8,#0066ff,#00a6d6,#3512a8);background-size:300% 100%;animation:gradientShift 9s ease infinite;color:#fff;display:flex;align-items:center;font-weight:800;font-size:13px;white-space:nowrap}
-.top-track{display:inline-block;min-width:100%;padding-left:100%;animation:marquee 18s linear infinite}
-@keyframes gradientShift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-@keyframes marquee{to{transform:translateX(-100%)}}
-.nav{max-width:1160px;width:calc(100% - 24px);margin:14px auto 20px;background:#fff;border:1px solid #e4e8f0;border-radius:18px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:900;font-size:19px}
-.brand span{color:#5b35e7}
-.badge{font-size:11px;background:#eef2ff;color:#4f20e8;border:1px solid #dcd5ff;padding:6px 10px;border-radius:999px;font-weight:900}
-.panel{max-width:1160px;width:calc(100% - 24px);margin:auto;background:#fff;border:1px solid #e4e8f0;border-radius:20px;padding:22px;box-shadow:0 12px 40px #1720330d}
-h2{font-size:18px;color:#4530c9;margin-bottom:10px}
-.hint{font-size:12px;color:#667085;margin-bottom:12px;line-height:1.7}
-textarea{width:100%;min-height:115px;border:1.5px solid #d6dce8;border-radius:14px;padding:12px;font:14px/1.6 inherit;background:#fbfcff}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
-.field label{display:block;font-size:11px;font-weight:800;color:#4b5563;margin-bottom:4px}
-.field input{width:100%;padding:8px;border:1.5px solid #d6dce8;border-radius:10px;background:#fbfcff}
-.field input[readonly]{background:#f3f5f9;color:#344054}
-.actions{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
-button{border:0;border-radius:11px;padding:12px;font-weight:900;cursor:pointer;color:#fff;font-size:12px}
-.generate{background:linear-gradient(135deg,#08a879,#059669)}
-.print-bn{background:linear-gradient(135deg,#6d28d9,#4f20e8)}
-.print-en{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
-.export-all{background:linear-gradient(135deg,#0f766e,#0d9488)}
-.clear{background:linear-gradient(135deg,#ef4444,#dc2626)}
-.status{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f5f3ff;color:#4c1d95;font-size:12px}
+body{font-family:"Noto Sans Bengali","Siyam Rupali","SolaimanLipi",Arial,sans-serif;background:#f4f7fb;color:#182033;padding-bottom:48px}
+.wrap{max-width:1160px;width:calc(100% - 24px);margin:14px auto}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px 16px}
+.view-switch{display:flex;gap:6px}
+.view-switch button{padding:7px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-weight:800;cursor:pointer}
+.view-switch button.active{background:#4f20e8;color:#fff;border-color:#4f20e8}
 
-.preview-title{max-width:1160px;width:calc(100% - 24px);margin:22px auto 8px;color:#475569;font-size:13px;font-weight:900}
-.previews{max-width:1160px;width:calc(100% - 24px);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.preview-pane{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;padding:12px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin-top:12px}
+textarea{width:100%;min-height:95px;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;font:14px/1.6 inherit}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.field label{display:block;font-size:11px;font-weight:800;color:#475569;margin-bottom:4px}
+.field input{width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:9px}
+.actions{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.actions button{padding:11px;border:0;border-radius:10px;font-weight:900;color:#fff;cursor:pointer;background:#059669}
+.actions .bn{background:#4f20e8}.actions .en{background:#2563eb}.actions .all{background:#0f766e}.actions .clr{background:#dc2626}
+.status{margin-top:10px;padding:10px 12px;border-radius:10px;background:#eef2ff;color:#312e81;font-size:12px;font-weight:700}
 
-.page{position:relative;width:210mm;min-height:297mm;background:#fff;padding:12mm 15mm;color:#000;font-family:"Times New Roman","Siyam Rupali",serif;transform:scale(.46);transform-origin:top left;margin-bottom:-158mm}
-.meta-bar{display:flex;justify-content:space-between;font-size:16px;margin-bottom:48px}
-.dots{border-bottom:1px dotted #000;display:inline-block;min-width:90px}
-.cert-title{text-align:center;font-size:28px;font-weight:bold;text-decoration:underline;margin-bottom:42px}
-.cert-body{font-size:18px;line-height:2.2;text-align:justify}
-.birth-page{position:relative;width:210mm;min-height:297mm;background:#fff;padding:22mm 14mm;font-family:Arial,sans-serif;color:#16151b;border:8px solid #f1f1f1;transform:scale(.46);transform-origin:top left;margin-bottom:-158mm}
-.birth-title{text-align:center;font-family:Georgia,serif;font-size:40px;font-weight:700;margin-bottom:24px}
-.birth-row{display:grid;grid-template-columns:120px 14px 1fr;gap:8px;margin:14px 0;font-size:17px}
-.birth-value{border-bottom:1px dotted #555;padding:0 4px}
+.section-title{margin:18px 0 8px;font-size:13px;font-weight:900;color:#334155}
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.doc-box{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px;min-height:240px}
+.doc-box h3{font-size:14px;margin-bottom:10px;border-bottom:1px solid #e2e8f0;padding-bottom:6px}
+.doc-row{margin:6px 0;font-size:14px}
 
-.extra-grid{max-width:1160px;width:calc(100% - 24px);margin:14px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.extra-card{background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:16px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
-.extra-card h3{font-size:15px;color:#0f172a;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:10px}
-.kv{font-size:13px;line-height:1.8;color:#1e293b}
-.kv div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #f1f5f9;padding:3px 0}
-.kv span:first-child{color:#64748b;font-weight:700}
-.kv span:last-child{font-weight:800;text-align:right}
-.card-foot{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#475569}
-.mini-btn{background:#0f172a;color:#fff;padding:6px 10px;border-radius:8px;font-size:11px}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card-3{background:#fff;border:1.5px solid #94a3b8;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px}
+.card-3 h4{font-size:14px;color:#0f172a;margin-bottom:8px;border-bottom:1px solid #e2e8f0;padding-bottom:6px}
+.kv div{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px dashed #f1f5f9}
+.card-3 button{margin-top:10px;padding:7px 10px;border:0;border-radius:8px;background:#0f172a;color:#fff;font-weight:800;cursor:pointer}
 
-.rendered-images{max-width:1160px;width:calc(100% - 24px);margin:16px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.rendered-images img{width:100%;border-radius:12px;border:1px solid #cbd5e1;background:#fff}
+.imgs-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.img-slot{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px}
+.img-slot img{width:100%;height:auto;display:block;border-radius:8px}
 
-@media(max-width:900px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .actions{grid-template-columns:repeat(2,1fr)}
-  .previews,.extra-grid,.rendered-images{grid-template-columns:1fr}
+body[data-view="mobile"] .grid{grid-template-columns:1fr}
+body[data-view="mobile"] .actions{grid-template-columns:1fr 1fr}
+body[data-view="mobile"] .docs-grid,
+body[data-view="mobile"] .cards-3,
+body[data-view="mobile"] .imgs-3{grid-template-columns:1fr}
+
+@media (max-width:900px){
+  body:not([data-view="pc"]) .grid{grid-template-columns:1fr 1fr}
+  body:not([data-view="pc"]) .actions{grid-template-columns:1fr 1fr}
+  body:not([data-view="pc"]) .docs-grid,
+  body:not([data-view="pc"]) .cards-3,
+  body:not([data-view="pc"]) .imgs-3{grid-template-columns:1fr}
 }
+
 @media print{
   @page{size:A4;margin:8mm}
-  .no-print,.preview-title,.rendered-images{display:none!important}
-  body{background:#fff;padding:0}
-  body[data-print-mode="bn"] .birth-page,
-  body[data-print-mode="bn"] .extra-grid{display:none!important}
-  body[data-print-mode="en"] .page,
-  body[data-print-mode="en"] .extra-grid{display:none!important}
-  body[data-print-mode="extra"] .page,
-  body[data-print-mode="extra"] .birth-page{display:none!important}
-  .page,.birth-page{transform:none!important;margin:0!important;box-shadow:none!important;border:none!important}
-  .extra-grid{width:100%!important;max-width:none!important;grid-template-columns:1fr!important;gap:10mm!important}
-  .extra-card{break-inside:avoid;page-break-inside:avoid}
+  .no-print{display:none!important}
+  .docs-grid{grid-template-columns:1fr!important}
+  .cards-3{grid-template-columns:1fr!important;gap:8mm!important}
+  .doc-box,.card-3{break-inside:avoid;page-break-inside:avoid}
 }
 </style>
 </head>
-<body>
-<div class="top no-print">
-  <div class="top-track">Multi-Format Testimonial Generator • প্রত্যয়ন + টিকা কার্ড + নতুন ৩টি কার্ড/ইমেজ একসাথে PDF প্রিন্ট</div>
-</div>
-
-<div class="nav no-print">
-  <div class="brand">Testimonial <span>Generator</span></div>
-  <div class="badge">5-IN-1 PDF READY</div>
-</div>
-
-<section class="panel no-print">
-  <h2>তথ্য দিন</h2>
-  <div class="hint">তথ্য paste বা ম্যানুয়ালি লিখে Generate চাপলে প্রত্যয়নপত্র ও টিকা কার্ডের সাথে নতুন ৩টি কার্ড/ইমেজ একসাথে তৈরি হবে এবং আলাদা বা একসাথে PDF প্রিন্ট করা যাবে।</div>
-  <textarea id="raw-data-bn" placeholder="বাংলা বা English তথ্য এখানে paste করুন..."></textarea>
-
-  <div class="grid">
-    <div class="field"><label>নাম</label><input id="manual-name"/></div>
-    <div class="field"><label>পিতার নাম</label><input id="manual-father"/></div>
-    <div class="field"><label>মাতার নাম</label><input id="manual-mother"/></div>
-    <div class="field"><label>জন্ম তারিখ</label><input id="manual-dob" placeholder="DD/MM/YYYY"/></div>
-    <div class="field"><label>সন্তানের বয়স</label><input id="manual-age" readonly/></div>
-    <div class="field"><label>English নাম</label><input id="manual-en-name"/></div>
-    <div class="field"><label>English পিতার নাম</label><input id="manual-en-father"/></div>
-    <div class="field"><label>English মাতার নাম</label><input id="manual-en-mother"/></div>
-    <div class="field"><label>English Gender</label><input id="manual-gender"/></div>
-    <div class="field"><label>ঠিকানা/জেলা</label><input id="manual-district" placeholder="যেমন: গোপালগঞ্জ"/></div>
+<body data-view="auto">
+<div class="wrap">
+  <div class="bar no-print">
+    <strong>5-in-1 Generator (Mapped Slots)</strong>
+    <div class="view-switch">
+      <button type="button" data-v="auto" class="active" onclick="setViewMode('auto')">Auto</button>
+      <button type="button" data-v="pc" onclick="setViewMode('pc')">PC View</button>
+      <button type="button" data-v="mobile" onclick="setViewMode('mobile')">Mobile View</button>
+    </div>
   </div>
 
-  <div class="actions">
-    <button class="generate" onclick="parseAndGenerate()" type="button">⬇ Extract</button>
-    <button class="generate" onclick="generateAllFive()" type="button">✦ 5টি জেনারেট</button>
-    <button class="print-bn" onclick="printBengaliOnly()" type="button">🖨 প্রত্যয়ন PDF</button>
-    <button class="print-en" onclick="printEnglishOnly()" type="button">🖨 টিকা কার্ড PDF</button>
-    <button class="export-all" onclick="printAllFivePdf()" type="button">📄 5-in-1 PDF প্রিন্ট</button>
-    <button class="clear" onclick="clearData()" type="button">🗑 Clear</button>
-  </div>
-  <div class="status" id="status">তথ্য দিয়ে “5টি জেনারেট” বা “5-in-1 PDF প্রিন্ট” চাপুন।</div>
-</section>
+  <section class="panel no-print">
+    <textarea id="raw-data-bn" placeholder="বাংলা বা English তথ্য paste করুন..."></textarea>
+    <div class="grid">
+      <div class="field"><label>নাম</label><input id="manual-name"/></div>
+      <div class="field"><label>পিতার নাম</label><input id="manual-father"/></div>
+      <div class="field"><label>মাতার নাম</label><input id="manual-mother"/></div>
+      <div class="field"><label>জন্ম তারিখ</label><input id="manual-dob" placeholder="DD/MM/YYYY"/></div>
+      <div class="field"><label>জেলা</label><input id="manual-district"/></div>
+      <div class="field"><label>English নাম</label><input id="manual-en-name"/></div>
+      <div class="field"><label>English পিতা</label><input id="manual-en-father"/></div>
+      <div class="field"><label>English মাতা</label><input id="manual-en-mother"/></div>
+      <div class="field"><label>Gender</label><input id="manual-gender"/></div>
+      <div class="field"><label>বয়স</label><input id="manual-age" readonly/></div>
+    </div>
+    <div class="actions">
+      <button type="button" onclick="parseAndGenerate()">⬇ Extract &amp; 5-in-1</button>
+      <button type="button" class="bn" onclick="printSection(['printable-area'])">🖨 প্রত্যয়ন PDF</button>
+      <button type="button" class="en" onclick="printSection(['english-printable-area'])">🖨 টিকা PDF</button>
+      <button type="button" class="all" onclick="printSection(['printable-area','english-printable-area','extra-cards-area'])">📄 5-in-1 PDF</button>
+      <button type="button" class="clr" onclick="clearAll()">🗑 Clear</button>
+    </div>
+    <div class="status" id="status">Slots ready: #printable-area, #english-printable-area, #extra-cards-area, #rendered-images</div>
+  </section>
 
-<div class="preview-title no-print">📋 আগের ২টি ডকুমেন্ট (প্রত্যয়নপত্র ও টিকা কার্ড)</div>
-<div class="previews">
-  <div class="preview-pane">
-    <main class="page" id="printable-area">
-      <div class="meta-bar">
-        <span>স্মারক নং: <span class="dots">&nbsp;</span></span>
-        <span>তারিখ: <span id="issue-date"></span></span>
-      </div>
-      <div class="cert-title">প্রত্যয়নপত্র</div>
-      <div class="cert-body">
-        এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, <b id="out-name">---</b>, পিতা: <b id="out-father">---</b>, মাতা: <b id="out-mother">---</b>।
-        তার জন্ম তারিখ <b id="out-dob">--/--/----</b>।
-      </div>
-    </main>
-  </div>
+  <div class="section-title no-print">আগের ২টি ডকুমেন্ট (Slot 1 &amp; 2)</div>
+  <div class="docs-grid" id="docs-area">
+    <section class="doc-box" id="printable-area">
+      <h3>প্রত্যয়নপত্র</h3>
+      <div class="doc-row">নাম: <b id="out-name">---</b></div>
+      <div class="doc-row">পিতা: <b id="out-father">---</b></div>
+      <div class="doc-row">মাতা: <b id="out-mother">---</b></div>
+      <div class="doc-row">জন্ম তারিখ: <b id="out-dob">--/--/----</b></div>
+      <div class="doc-row">ইস্যু: <b id="issue-date"></b></div>
+    </section>
 
-  <div class="preview-pane">
-    <section class="birth-page" id="english-printable-area">
-      <div class="birth-title">Certificate of Birth</div>
-      <div class="birth-row"><span>Name</span><span>:</span><span class="birth-value" id="out-en-name">---</span></div>
-      <div class="birth-row"><span>Gender</span><span>:</span><span class="birth-value" id="out-en-gender"></span></div>
-      <div class="birth-row"><span>Born on</span><span>:</span><span class="birth-value" id="out-en-dob">--/--/----</span></div>
-      <div class="birth-row"><span>Father</span><span>:</span><span class="birth-value" id="out-en-father">---</span></div>
-      <div class="birth-row"><span>Mother</span><span>:</span><span class="birth-value" id="out-en-mother">---</span></div>
+    <section class="doc-box" id="english-printable-area">
+      <h3>Certificate of Birth</h3>
+      <div class="doc-row">Name: <b id="out-en-name">---</b></div>
+      <div class="doc-row">Gender: <b id="out-en-gender">---</b></div>
+      <div class="doc-row">Born on: <b id="out-en-dob">--/--/----</b></div>
+      <div class="doc-row">Father: <b id="out-en-father">---</b></div>
+      <div class="doc-row">Mother: <b id="out-en-mother">---</b></div>
     </section>
   </div>
+
+  <div class="section-title no-print">নতুন ৩টি কার্ড (Slot 3, 4, 5 — একই ডেটা ম্যাপিং)</div>
+  <div class="cards-3" id="extra-cards-area">
+    <article class="card-3" id="card-jsc">
+      <div>
+        <h4>১. JSC কার্ড (২০১৯)</h4>
+        <div class="kv">
+          <div><span>নাম</span><span id="c1-name">---</span></div>
+          <div><span>পিতা</span><span id="c1-father">---</span></div>
+          <div><span>মাতা</span><span id="c1-mother">---</span></div>
+          <div><span>DOB</span><span id="c1-dob">--/--/----</span></div>
+        </div>
+      </div>
+      <button type="button" class="no-print" onclick="downloadPng('card-jsc','jsc_2019.png')">PNG</button>
+    </article>
+
+    <article class="card-3" id="card-ssc">
+      <div>
+        <h4>২. SSC সামারি কার্ড</h4>
+        <div class="kv">
+          <div><span>Student</span><span id="c2-en-name">---</span></div>
+          <div><span>Father</span><span id="c2-en-father">---</span></div>
+          <div><span>Mother</span><span id="c2-en-mother">---</span></div>
+          <div><span>DOB</span><span id="c2-dob">--/--/----</span></div>
+        </div>
+      </div>
+      <button type="button" class="no-print" onclick="downloadPng('card-ssc','ssc_card.png')">PNG</button>
+    </article>
+
+    <article class="card-3" id="card-id">
+      <div>
+        <h4>৩. ভেরিফিকেশন কার্ড</h4>
+        <div class="kv">
+          <div><span>নাম</span><span id="c3-name">---</span></div>
+          <div><span>Gender</span><span id="c3-gender">---</span></div>
+          <div><span>বয়স</span><span id="c3-age">---</span></div>
+          <div><span>জেলা</span><span id="c3-district">---</span></div>
+        </div>
+      </div>
+      <button type="button" class="no-print" onclick="downloadPng('card-id','verify_card.png')">PNG</button>
+    </article>
+  </div>
+
+  <div class="section-title no-print">জেনারেট হওয়া ৩টি ইমেজ (PC &amp; Mobile উভয় ভিউতে দৃশ্যমান)</div>
+  <div class="imgs-3 no-print" id="rendered-images"></div>
 </div>
-
-<div class="preview-title no-print">🆕 নতুন ৩টি কার্ড (একই ডেটা থেকে)</div>
-<div class="extra-grid" id="extra-cards-area">
-  <article class="extra-card" id="card-jsc">
-    <div>
-      <h3>১. JSC সার্টিফিকেট কার্ড (২০১৯)</h3>
-      <div class="kv">
-        <div><span>নাম</span><span id="c1-name">---</span></div>
-        <div><span>পিতা</span><span id="c1-father">---</span></div>
-        <div><span>মাতা</span><span id="c1-mother">---</span></div>
-        <div><span>জন্ম তারিখ</span><span id="c1-dob">--/--/----</span></div>
-        <div><span>Reg Suffix</span><span>2019</span></div>
-      </div>
-    </div>
-    <div class="card-foot no-print"><span>JSC Overlay</span><button class="mini-btn" onclick="downloadCardPng('card-jsc','jsc_2019.png')" type="button">PNG</button></div>
-  </article>
-
-  <article class="extra-card" id="card-ssc">
-    <div>
-      <h3>২. SSC রেজাল্ট সামারি কার্ড</h3>
-      <div class="kv">
-        <div><span>Student</span><span id="c2-en-name">---</span></div>
-        <div><span>Father</span><span id="c2-en-father">---</span></div>
-        <div><span>Mother</span><span id="c2-en-mother">---</span></div>
-        <div><span>DOB</span><span id="c2-dob">--/--/----</span></div>
-        <div><span>Board</span><span>Dhaka / General</span></div>
-      </div>
-    </div>
-    <div class="card-foot no-print"><span>SSC Summary</span><button class="mini-btn" onclick="downloadCardPng('card-ssc','ssc_summary.png')" type="button">PNG</button></div>
-  </article>
-
-  <article class="extra-card" id="card-id">
-    <div>
-      <h3>৩. স্টুডেন্ট ভেরিফিকেশন কার্ড</h3>
-      <div class="kv">
-        <div><span>নাম</span><span id="c3-name">---</span></div>
-        <div><span>Gender</span><span id="c3-gender">---</span></div>
-        <div><span>বয়স</span><span id="c3-age">---</span></div>
-        <div><span>জেলা</span><span id="c3-district">---</span></div>
-        <div><span>স্ট্যাটাস</span><span>Verified</span></div>
-      </div>
-    </div>
-    <div class="card-foot no-print"><span>ID Snapshot</span><button class="mini-btn" onclick="downloadCardPng('card-id','student_card.png')" type="button">PNG</button></div>
-  </article>
-</div>
-
-<div class="preview-title no-print">🖼 জেনারেট হওয়া ৩টি ইমেজ প্রিভিউ</div>
-<div class="rendered-images no-print" id="rendered-images"></div>
 
 <script>
-const BN = '০১২৩৪৫৬৭৮৯';
-const bnToEn = s => String(s||'').replace(/[০-৯]/g, d => BN.indexOf(d));
-const enToBn = s => String(s||'').replace(/[0-9]/g, d => BN[Number(d)]);
-const todayBn = () => enToBn(new Date().toLocaleDateString('en-GB'));
+const BN='০১২৩৪৫৬৭৮৯';
+const bnToEn=s=>String(s||'').replace(/[০-৯]/g,d=>BN.indexOf(d));
+const enToBn=s=>String(s||'').replace(/[0-9]/g,d=>BN[Number(d)]);
+const todayBn=()=>enToBn(new Date().toLocaleDateString('en-GB'));
+
+function setViewMode(mode){
+  document.body.setAttribute('data-view', mode);
+  document.querySelectorAll('.view-switch button').forEach(b=>b.classList.toggle('active', b.dataset.v===mode));
+}
 
 function calcAge(dob){
-  const m = bnToEn(dob).match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+  const m=bnToEn(dob).match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
   if(!m) return '';
-  const d = new Date(+m[3], +m[2]-1, +m[1]);
+  const d=new Date(+m[3],+m[2]-1,+m[1]);
   if(Number.isNaN(d.getTime())) return '';
-  const now = new Date();
-  let age = now.getFullYear() - d.getFullYear();
-  if(now.getMonth() < d.getMonth() || (now.getMonth() === d.getMonth() && now.getDate() < d.getDate())) age--;
-  return age >= 0 ? String(age) : '';
+  const now=new Date();
+  let age=now.getFullYear()-d.getFullYear();
+  if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate())) age--;
+  return age>=0?String(age):'';
 }
 
 function pick(text, keys){
   for(const k of keys){
-    const re = new RegExp(k + '\\s*[:：\\-=]\\s*([^\\n]+)', 'iu');
-    const m = text.match(re);
+    const m=text.match(new RegExp(k+'\\s*[:：\\-=]\\s*([^\\n]+)','iu'));
     if(m) return m[1].trim();
   }
   return '';
 }
 
-function parseAndGenerate(){
-  const raw = document.getElementById('raw-data-bn').value.trim();
-  if(!raw){
-    document.getElementById('status').textContent = 'আগে তথ্য paste করুন।';
-    return;
-  }
-  const setVal = (id, v) => { if(v) document.getElementById(id).value = v; };
-  setVal('manual-name', pick(raw, ['নাম\\s*\\(বাংলা\\)', 'নাম']));
-  setVal('manual-father', pick(raw, ['পিতার\\s*নাম', 'পিতা', 'বাবা']));
-  setVal('manual-mother', pick(raw, ['মাতার\\s*নাম', 'মাতা', 'মা']));
-  setVal('manual-en-name', pick(raw, ['English\\s*নাম', 'Name\\s*\\(English\\)', 'Name']));
-  setVal('manual-en-father', pick(raw, ['Father\\s*Name', 'Father']));
-  setVal('manual-en-mother', pick(raw, ['Mother\\s*Name', 'Mother']));
-  setVal('manual-gender', pick(raw, ['Gender', 'লিঙ্গ']));
-  setVal('manual-district', pick(raw, ['জেলা', 'District']));
-  const dobMatch = bnToEn(raw).match(/\b(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4})\b/);
-  if(dobMatch) setVal('manual-dob', dobMatch[1]);
-  generateAllFive();
+function getCurrentRecord(){
+  const v=id=>document.getElementById(id).value.trim();
+  const dob=v('manual-dob');
+  return {
+    name:v('manual-name'), father:v('manual-father'), mother:v('manual-mother'),
+    dob, district:v('manual-district'), enName:v('manual-en-name'),
+    enFather:v('manual-en-father'), enMother:v('manual-en-mother'),
+    gender:v('manual-gender'), age:calcAge(dob)
+  };
 }
 
-function generateAllFive(){
-  const v = id => document.getElementById(id).value.trim();
-  const name = v('manual-name');
-  const father = v('manual-father');
-  const mother = v('manual-mother');
-  const dob = v('manual-dob');
-  const age = calcAge(dob);
-  const enName = v('manual-en-name');
-  const enFather = v('manual-en-father');
-  const enMother = v('manual-en-mother');
-  const gender = v('manual-gender');
-  const district = v('manual-district');
+function parseAndGenerate(){
+  const raw=document.getElementById('raw-data-bn').value.trim();
+  if(raw){
+    const set=(id,val)=>{if(val)document.getElementById(id).value=val;};
+    set('manual-name', pick(raw,['নাম\\s*\\(বাংলা\\)','নাম']));
+    set('manual-father', pick(raw,['পিতার\\s*নাম','পিতা','বাবা']));
+    set('manual-mother', pick(raw,['মাতার\\s*নাম','মাতা','মা']));
+    set('manual-en-name', pick(raw,['English\\s*নাম','Name\\s*\\(English\\)','Name']));
+    set('manual-en-father', pick(raw,['Father\\s*Name','Father']));
+    set('manual-en-mother', pick(raw,['Mother\\s*Name','Mother']));
+    set('manual-gender', pick(raw,['Gender','লিঙ্গ']));
+    set('manual-district', pick(raw,['জেলা','District']));
+    const dm=bnToEn(raw).match(/\b(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4})\b/);
+    if(dm) set('manual-dob', dm[1]);
+  }
+  applyAllSlots(getCurrentRecord());
+}
 
-  document.getElementById('manual-age').value = age;
+function applyAllSlots(r){
+  document.getElementById('manual-age').value=r.age;
+  const setT=(id,val)=>document.getElementById(id).textContent=val;
 
-  document.getElementById('out-name').textContent = name || '---';
-  document.getElementById('out-father').textContent = father || '---';
-  document.getElementById('out-mother').textContent = mother || '---';
-  document.getElementById('out-dob').textContent = dob ? enToBn(dob) : '--/--/----';
-  document.getElementById('out-en-name').textContent = enName || '---';
-  document.getElementById('out-en-father').textContent = enFather || '---';
-  document.getElementById('out-en-mother').textContent = enMother || '---';
-  document.getElementById('out-en-gender').textContent = gender || '';
-  document.getElementById('out-en-dob').textContent = dob || '--/--/----';
+  setT('out-name',r.name||'---'); setT('out-father',r.father||'---'); setT('out-mother',r.mother||'---');
+  setT('out-dob',r.dob?enToBn(r.dob):'--/--/----'); setT('issue-date',todayBn());
 
-  document.getElementById('c1-name').textContent = name || '---';
-  document.getElementById('c1-father').textContent = father || '---';
-  document.getElementById('c1-mother').textContent = mother || '---';
-  document.getElementById('c1-dob').textContent = dob ? enToBn(dob) : '--/--/----';
+  setT('out-en-name',r.enName||'---'); setT('out-en-gender',r.gender||'---');
+  setT('out-en-dob',r.dob||'--/--/----'); setT('out-en-father',r.enFather||'---'); setT('out-en-mother',r.enMother||'---');
 
-  document.getElementById('c2-en-name').textContent = enName || name || '---';
-  document.getElementById('c2-en-father').textContent = enFather || father || '---';
-  document.getElementById('c2-en-mother').textContent = enMother || mother || '---';
-  document.getElementById('c2-dob').textContent = dob || '--/--/----';
-
-  document.getElementById('c3-name').textContent = name || enName || '---';
-  document.getElementById('c3-gender').textContent = gender || '---';
-  document.getElementById('c3-age').textContent = age ? enToBn(age) + ' বছর' : '---';
-  document.getElementById('c3-district').textContent = district || '---';
+  setT('c1-name',r.name||'---'); setT('c1-father',r.father||'---'); setT('c1-mother',r.mother||'---'); setT('c1-dob',r.dob?enToBn(r.dob):'--/--/----');
+  setT('c2-en-name',r.enName||r.name||'---'); setT('c2-en-father',r.enFather||r.father||'---'); setT('c2-en-mother',r.enMother||r.mother||'---'); setT('c2-dob',r.dob||'--/--/----');
+  setT('c3-name',r.name||r.enName||'---'); setT('c3-gender',r.gender||'---'); setT('c3-age',r.age?enToBn(r.age)+' বছর':'---'); setT('c3-district',r.district||'---');
 
   renderThreeImages();
-  document.getElementById('status').textContent = 'প্রত্যয়ন, টিকা কার্ড ও নতুন ৩টি কার্ড/ইমেজ আপডেট হয়েছে।';
+  document.getElementById('status').textContent='২টি ডকুমেন্ট + ৩টি কার্ড + ৩টি ইমেজ আপডেট হয়েছে।';
 }
 
 function cardToDataUrl(cardId){
-  const el = document.getElementById(cardId);
-  const title = el.querySelector('h3').textContent;
-  const rows = [...el.querySelectorAll('.kv > div')].map(r => [r.children[0].textContent, r.children[1].textContent]);
-
-  const canvas = document.createElement('canvas');
-  canvas.width = 900;
-  canvas.height = 540;
-  const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = '#1e293b';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
-
-  ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 34px Arial, sans-serif';
-  ctx.fillText(title, 54, 88);
-
-  ctx.strokeStyle = '#cbd5e1';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(54, 114);
-  ctx.lineTo(canvas.width - 54, 114);
-  ctx.stroke();
-
-  let y = 175;
-  ctx.font = '26px Arial, sans-serif';
-  for(const [k, val] of rows){
-    ctx.fillStyle = '#475569';
-    ctx.fillText(k + ':', 54, y);
-    ctx.fillStyle = '#0f172a';
-    ctx.fillText(val, 300, y);
-    y += 58;
-  }
-  return canvas.toDataURL('image/png');
+  const el=document.getElementById(cardId);
+  const title=el.querySelector('h4').textContent;
+  const rows=[...el.querySelectorAll('.kv > div')].map(d=>[d.children[0].textContent,d.children[1].textContent]);
+  const c=document.createElement('canvas'); c.width=900; c.height=520;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
+  ctx.strokeStyle='#0f172a'; ctx.lineWidth=6; ctx.strokeRect(18,18,c.width-36,c.height-36);
+  ctx.fillStyle='#0f172a'; ctx.font='bold 34px Arial,sans-serif'; ctx.fillText(title,50,86);
+  let y=165; ctx.font='26px Arial,sans-serif';
+  rows.forEach(([k,val])=>{ctx.fillStyle='#475569';ctx.fillText(k+':',50,y);ctx.fillStyle='#0f172a';ctx.fillText(val,260,y);y+=64;});
+  return c.toDataURL('image/png');
 }
 
 function renderThreeImages(){
-  const ids = ['card-jsc', 'card-ssc', 'card-id'];
-  const wrap = document.getElementById('rendered-images');
-  wrap.innerHTML = '';
-  ids.forEach((id, i) => {
-    const img = document.createElement('img');
-    img.src = cardToDataUrl(id);
-    img.alt = 'Generated card ' + (i + 1);
-    wrap.appendChild(img);
+  const wrap=document.getElementById('rendered-images');
+  wrap.innerHTML='';
+  ['card-jsc','card-ssc','card-id'].forEach((id,i)=>{
+    const slot=document.createElement('div'); slot.className='img-slot';
+    const img=document.createElement('img'); img.src=cardToDataUrl(id); img.alt='Card '+(i+1);
+    slot.appendChild(img); wrap.appendChild(slot);
   });
 }
 
-function downloadCardPng(cardId, filename){
-  const a = document.createElement('a');
-  a.href = cardToDataUrl(cardId);
-  a.download = filename;
-  a.click();
+function downloadPng(id,name){
+  const a=document.createElement('a'); a.href=cardToDataUrl(id); a.download=name; a.click();
 }
 
-function openPrintWindow(sections){
-  const w = window.open('', '_blank');
-  if(!w){
-    document.getElementById('status').textContent = 'Print window blocked. Pop-up allow করুন।';
-    return;
-  }
-  const styleText = Array.from(document.querySelectorAll('style')).map(s => s.textContent).join('\n');
-  const bodyHtml = sections.map(id => {
-    const el = document.getElementById(id);
-    return el ? '<div style="page-break-after:always;break-after:page;">' + el.outerHTML + '</div>' : '';
+function printSection(ids){
+  parseAndGenerate();
+  const w=window.open('','_blank');
+  if(!w){document.getElementById('status').textContent='Pop-up allow করুন।';return;}
+  const style=Array.from(document.querySelectorAll('style')).map(s=>s.textContent).join('\n');
+  const html=ids.map(id=>{
+    const el=document.getElementById(id);
+    return el?'<div style="page-break-after:always;break-after:page;">'+el.outerHTML+'</div>':'';
   }).join('');
-
   w.document.open();
-  w.document.write(
-    '<!doctype html><html><head><meta charset="utf-8"><style>' + styleText +
-    '.page,.birth-page{transform:none!important;margin:0 auto!important;box-shadow:none!important}' +
-    '.extra-grid{display:grid!important;grid-template-columns:1fr!important;gap:12mm!important;width:100%!important;max-width:none!important}' +
-    '.no-print,.preview-title,.rendered-images{display:none!important}' +
-    '</style></head><body>' + bodyHtml + '</body></html>'
-  );
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><style>'+style+'.no-print{display:none!important}</style></head><body>'+html+'</body></html>');
   w.document.close();
-  setTimeout(() => { w.focus(); w.print(); }, 180);
+  setTimeout(()=>{w.focus();w.print();},180);
 }
 
-function printBengaliOnly(){
-  openPrintWindow(['printable-area']);
-}
-function printEnglishOnly(){
-  openPrintWindow(['english-printable-area']);
-}
-function printAllFivePdf(){
-  generateAllFive();
-  openPrintWindow(['printable-area', 'english-printable-area', 'extra-cards-area']);
+function clearAll(){
+  document.getElementById('raw-data-bn').value='';
+  document.querySelectorAll('.grid input').forEach(i=>i.value='');
+  applyAllSlots(getCurrentRecord());
 }
 
-function clearData(){
-  document.getElementById('raw-data-bn').value = '';
-  document.querySelectorAll('.grid input').forEach(i => i.value = '');
-  generateAllFive();
-}
-
-document.getElementById('issue-date').textContent = todayBn();
+document.getElementById('issue-date').textContent=todayBn();
+renderThreeImages();
 </script>
 </body>
 </html>

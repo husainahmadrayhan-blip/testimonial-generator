@@ -2039,6 +2039,9 @@ function clearData(){
 }
 
 document.getElementById('issue-date').textContent = TODAY_BANGLA();
+window.generateManually = generateManually;
+window.parseAndGenerate = parseAndGenerate;
+window.clearData = clearData;
 
 </script>
 <style id="english-signature-print-css">.new-english-signature{display:block;width:42mm;height:auto;max-height:16mm;object-fit:contain;object-position:center;margin:0 auto 1.5mm auto;}</style>
@@ -2098,17 +2101,7 @@ document.getElementById('issue-date').textContent = TODAY_BANGLA();
       </style>`;
 
     w.document.open();
-    w.document.write('<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+styles+'</style>'+extra+'</head><body>
-<script id="five-in-one-hook">
-(function(){
-  const BN = '০১২৩৪৫৬৭৮৯';
-  const enToBn = s => String(s||'').replace(/[0-9]/g, d => BN[Number(d)]);
-
-  function syncFiveCardsFromDom(){
-    const val = id => (document.getElementById(id)?.value || '').trim();
-    const txt = id => (document.getElementById(id)?.textContent || '').trim();
-
-    const name = val('manual-name') || txt('out-name');
+    w.document.write('<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+styles+'</style>'+extra+'</head><body></body></html>');
     const father = val('manual-father') || txt('out-father');
     const mother = val('manual-mother') || txt('out-mother');
     const dob = val('manual-dob') || txt('out-dob');
@@ -2244,4 +2237,3 @@ document.getElementById('issue-date').textContent = TODAY_BANGLA();
 })();
 </script></body>
 </html>
-  </style>
